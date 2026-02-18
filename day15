@@ -1,0 +1,76 @@
+import random
+
+# Number of simulations
+n = 1000
+count_sum_7 = 0
+
+for _ in range(n):
+    dice1 = random.randint(1, 6)
+    dice2 = random.randint(1, 6)
+    
+    if dice1 + dice2 == 7:
+        count_sum_7 += 1
+
+experimental_probability = count_sum_7 / n
+
+print("Experimental Probability of Sum = 7:", experimental_probability)
+
+
+
+# Independent Events
+
+# Probability of Heads on a coin
+P_heads = 1 / 2
+
+# Probability of rolling a 6 on a die
+P_six = 1 / 6
+
+# Independent formula: P(A ∩ B) = P(A) * P(B)
+P_independent = P_heads * P_six
+
+print("Probability of Heads AND rolling a 6:", P_independent)
+
+# Dependent Events (Without Replacement)
+
+# Initial marbles
+red = 5
+blue = 5
+total = red + blue
+
+# First red draw
+P_first_red = red / total
+
+# After removing one red
+red -= 1
+total -= 1
+
+# Second red draw
+P_second_red = red / total
+
+# Dependent formula
+P_both_red = P_first_red * P_second_red
+
+print("Probability of picking two Red marbles:", P_both_red)
+
+
+# Bayes Theorem: P(Spam | Free)
+
+# Given probabilities
+P_spam = 0.10            # P(Spam)
+P_ham = 0.90             # P(Ham)
+P_free_given_spam = 0.90 # P(Free | Spam)
+P_free_given_ham = 0.05  # P(Free | Ham)
+
+# Step 1: Calculate total probability of P(Free)
+P_free = (P_free_given_spam * P_spam) + (P_free_given_ham * P_ham)
+
+# Step 2: Apply Bayes' Theorem
+P_spam_given_free = (P_free_given_spam * P_spam) / P_free
+
+# Step 3: Print result
+print("P(Free) =", round(P_free, 4))
+print("P(Spam | Free) =", round(P_spam_given_free, 4))
+
+# Convert to percentage
+print("Probability email is Spam if it contains 'Free':",
+      round(P_spam_given_free * 100, 2), "%")
